@@ -1,0 +1,67 @@
+footer {
+  background-color: var(--marromClaro);
+  font-family: var(--fontDM);
+  border-top: var(--marromMedio) solid 2px;
+}
+
+.container_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 0;
+}
+
+.frase_footer {
+  font-family: var(--fontLora);
+  font-size: 15px;
+  color: var(--textoSuave);
+}
+
+.nav_footer {
+  display: flex;
+  gap: 22px;
+}
+
+.nav_footer a {
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--cinzaMarrom);
+  transition: 0.7s ease;
+}
+
+.nav_footer a:hover {
+  color: var(--marromEscuro);
+}
+
+.copy_footer {
+  font-size: 12px;
+  color: var(--cinzaMarrom);
+}
+@media screen and (max-width: 768px) {
+  .box_email {
+    gap: 24px;
+  }
+
+  .ilustracao_email {
+    width: 180px;
+    margin-bottom: 16px;
+  }
+
+  .campo_email {
+    height: 72px;
+    font-size: 22px;
+  }
+
+  .botao_enviar {
+    width: 65%;
+    height: 58px;
+    font-size: 24px;
+  }
+
+  .container_footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}

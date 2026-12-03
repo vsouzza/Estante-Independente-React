@@ -1,0 +1,56 @@
+* {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+
+ :root {
+ --corPrincipal: #fff4f4;
+ --corSecundaria: #fdf8f8;
+ --corDourado: #c5a028;
+--fontHanken: "Hanken Grotesk", sans-serif;
+ --fontLibre: "Libre Caslon Text", serif;
+ }
+
+ body {
+ color: #202020;
+ background: #fff;
+ font-family: var(--fontHanken);
+ }
+
+ .container {
+ width: min(95%, 1200px);
+ margin: 0 auto;
+ }
+
+ .titulo_oculto {
+ position: absolute;
+ width: 1px;
+ height: 1px;
+ overflow: hidden;
+ clip: rect(0, 0, 0, 0);
+ white-space: nowrap;
+ }
+
+ .box_h2 {
+ margin: 80px auto 55px;
+ text-align: center;
+}
+
+.box_h2 h2 {
+color: #262626;
+ font: 700 clamp(1.8rem, 4vw, 3rem) var(--fontLibre);
+ }
+
+ .box_h2 span {
+ color: var(--corDourado);
+ font: 400 1.2rem var(--fontLibre);
+ }
+
+ .box_h2 hr {
+ width: 170px;
+ margin: 16px auto 0;
+ border: 0;
+ border-top: 2px solid var(--corDourado);
+ opacity: 1;
+ }
