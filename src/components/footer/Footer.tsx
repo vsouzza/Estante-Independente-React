@@ -1,6 +1,6 @@
 import './Footer.css';
 
-export default function Footer() {
+function Footer() {
     return (
         <footer>
             <div className="container_ger container_footer">
@@ -13,8 +13,7 @@ export default function Footer() {
                 <p className="copy_footer">© 2026 Entrelinhas</p>
             </div>
         </footer>
-
-
-
     );
 }
+
+export default Footer

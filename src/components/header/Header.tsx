@@ -3,9 +3,7 @@ import logo from '../../assets/imgs/ESTANTE INDEPENDENTE SVG.svg';
 import './Header.css';
 
 
-
-
-export default function Header() {
+function Header() {
 return (
 <header>
   <div className="container_ger container_header">
@@ -33,3 +31,5 @@ return (
   </div>
 </header>
 );}
+
+export default Header
