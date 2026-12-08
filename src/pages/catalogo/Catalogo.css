@@ -1,0 +1,459 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@view-transition{
+  navigation: auto;
+}
+
+:root {
+  --marromClaro: #f8f4ec;
+  --marromMedio: #efe6d8;
+  --marromEscuro: #855438;
+  --amareloFundo: #fcff64;
+  --cinzaMarrom: #9a8b7e;
+  --textoSuave: #6b5a4d;
+  --fontDM: "DM Sans", sans-serif;
+  --fontLora: "Lora", serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--marromClaro);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ---------- GÊNEROS ---------- */
+
+.generos_catalogo {
+  background-color: var(--marromClaro);
+  font-family: var(--fontDM);
+  padding: 40px 0 0;
+}
+
+.generos_catalogo .container_ger,
+.acervo_catalogo .container_ger {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topo_generos {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titulo_generos {
+  font-family: var(--fontLora);
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 500;
+  color: #1c1612;
+}
+
+.link_generos,
+.link_acervo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--marromEscuro);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: 0.4s ease;
+}
+
+.link_generos {
+  font-size: 12px;
+}
+
+.link_acervo {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.link_generos:hover,
+.link_acervo:hover {
+  opacity: 0.7;
+}
+
+.link_generos svg,
+.link_acervo svg,
+.span_livro_nota svg,
+.selo_livro svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.link_generos svg {
+  width: 12px;
+  height: 12px;
+}
+
+.link_acervo svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lista_generos,
+.lista_abas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lista_generos::-webkit-scrollbar,
+.lista_abas::-webkit-scrollbar {
+  display: none;
+}
+
+.botao_genero {
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--textoSuave);
+  border: var(--marromMedio) solid 1px;
+  border-radius: 999px;
+  padding: 10px 20px;
+  transition: 0.4s ease;
+}
+
+.botao_genero:hover {
+  border-color: var(--marromEscuro);
+  color: var(--marromEscuro);
+}
+
+.botao_genero_ativo,
+.botao_genero_ativo:hover {
+  background-color: #6e3f27;
+  border-color: #6e3f27;
+  color: var(--marromClaro);
+}
+
+/* ---------- ACERVO ---------- */
+
+.acervo_catalogo {
+  background-color: var(--marromClaro);
+  font-family: var(--fontDM);
+  padding: 40px 0 72px;
+  flex: 1;
+}
+
+.topo_acervo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.comeca_aqui{
+    font-style: italic;
+    background-color: var(--amareloFundo) ;
+    padding: 3px ;
+}
+
+.span_acervo1 {
+  display: block;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--marromEscuro);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.titulo_acervo {
+  font-family: var(--fontLora);
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 500;
+  color: #1c1612;
+}
+
+.barra_abas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.botao_aba {
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--textoSuave);
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: 0.4s ease;
+}
+
+.botao_aba:hover {
+  color: var(--marromEscuro);
+}
+
+.botao_aba_ativo,
+.botao_aba_ativo:hover {
+  background-color: var(--marromMedio);
+  color: #1c1612;
+}
+
+.span_acervo2 {
+  font-size: 11px;
+  color: var(--cinzaMarrom);
+  white-space: nowrap;
+}
+
+/* ---------- LIVROS ---------- */
+
+.grade_livros {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.card_livro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.capa_livro {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 18px rgba(60, 35, 20, 0.22);
+  transition: 0.5s ease;
+}
+
+.capa_livro img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capa_livro:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 26px rgba(60, 35, 20, 0.3);
+}
+
+.linha_livro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.span_livro_genero {
+  font-size: 10px;
+  color: var(--cinzaMarrom);
+}
+
+.span_livro_nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #1c1612;
+}
+
+.span_livro_nota svg {
+  width: 11px;
+  height: 11px;
+}
+
+.titulo_livro {
+  font-family: var(--fontLora);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c1612;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.autor_livro {
+  font-size: 10px;
+  color: var(--textoSuave);
+  margin-bottom: 10px;
+}
+
+.selo_livro {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--marromMedio);
+  color: var(--textoSuave);
+  font-size: 9px;
+  font-weight: 500;
+  padding: 5px 8px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+
+.selo_livro svg {
+  width: 12px;
+  height: 12px;
+}
+
+.preco_livro {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.span_livro_preco1 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--marromEscuro);
+}
+
+.span_livro_preco2 {
+  font-size: 9px;
+  color: var(--cinzaMarrom);
+}
+
+/* ---------- MEDIA --------- */
+
+@media screen and (max-width: 1100px) {
+  .grade_livros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  header {
+    height: auto;
+    padding: 16px 0;
+  }
+
+  .nav_header {
+    display: none;
+  }
+
+  .box_busca {
+    flex: 1;
+    width: auto;
+    margin: 0 16px;
+  }
+
+  .box_busca input {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .box_busca:hover {
+    transform: none;
+  }
+
+  .botao_entrar {
+    padding: 11px 24px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .botao_entrar:hover {
+    transform: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .generos_catalogo {
+    padding-top: 28px;
+  }
+
+  .topo_generos {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .acervo_catalogo {
+    padding: 32px 0 48px;
+  }
+
+  .topo_acervo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .barra_abas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .lista_generos,
+  .lista_abas {
+    width: 100%;
+  }
+
+  .grade_livros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .container_footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .container_header img {
+    width: 110px;
+  }
+
+  .box_busca {
+    margin: 0 10px;
+  }
+
+  .box_busca input {
+    padding: 10px 10px 10px 36px;
+    font-size: 11px;
+  }
+
+  .botao_entrar {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .titulo_livro {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+}

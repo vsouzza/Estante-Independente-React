@@ -49,7 +49,7 @@ color: #262626;
 
  .box_h2 hr {
  width: 170px;
- margin: 16px auto 0;
+ /* margin: 16px auto 0; */
  border: 0;
  border-top: 2px solid var(--corDourado);
  opacity: 1;

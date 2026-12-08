@@ -69,7 +69,7 @@ header a {
   padding: 15px 40px;
   border-radius: 10px;
   display: inline-block;
-  transition: 0.7s ease-out;
+  transition: 0.5s ease-out;
 }
 
 .box_busca input {
@@ -85,6 +85,12 @@ header a {
   padding: 12px 16px 12px 40px;
   font-family: var(--fontDM);
   transition: 0.7s ease;
+}
+
+.box_busca input::placeholder{
+  font-family: var(--fontLora);
+  font-style: italic;
+  font-size: 16px, 3vw, 16px;
 }
 
 .box_busca svg {
@@ -108,14 +114,15 @@ header a {
 }
 
 .botao_entrar:hover {
-  transform: scale(1.15);
+  transform: scale(1.08);
   background-color: transparent;
   border: var(--marromEscuro) 1px solid;
   color: var(--marromEscuro);
 }
 
-.box_busca:hover {
-  transform: scale(1.05);   }
+.box_busca input:hover {
+  box-shadow: 0px 0px 24px 1px rgba(133,84,56,0.53);
+}
 
   @media screen and (max-width: 900px) {
   header {

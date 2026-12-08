@@ -1,1 +1,323 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@view-transition{
+  navigation: auto;
+}
+
+:root {
+  --marromClaro: #f8f4ec;
+  --marromMedio: #efe6d8;
+  --amareloFundo: #fcff64;
+  --marromEscuro: #855438;
+  --fontDM: "DM Sans", sans-serif;
+  --fontLora: "Lora", serif;
+}
+
+#root{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+html,
+body {
+  min-height: 100vh;
+  /* flex-direction: column; */
+  background-color: var(--marromClaro);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- BANNER ---------- */
+
+.banner_home {
+  background-color: var(--marromClaro);
+  padding: 64px 0;
+  min-height: 630px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.banner_home .container_ger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.box_texto_banner {
+  /* background-color: aquamarine; */
+  font-family: var(--fontDM);
+  padding-top: 65px;
+  max-width: 550px;
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.box_texto_banner svg {
+  position: absolute;
+  width: 28px;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  pointer-events: none;
+}
+
+.box_texto_span {
+  font-family: var(--fontLora);
+  font-size: clamp(56px, 9vw, 60px);
+  font-weight: 500;
+}
+
+.box_texto_banner p{
+  color: var(--marromEscuro);
+  font-weight: 600;
+  font-size: clamp(12px, 4vw, 16px);
+}
+
+.fora_do_obvio{
+  background-color: var(--amareloFundo);
+  padding: 4px 6px 4px 10px;
+  font-family: var(--fontLora);
+  font-size: clamp(16px, 4vw, 18px);
+  font-style: italic;
+}
+
+.botoes_banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.botao_banner1 {
+  text-decoration: none;
+  font-weight: 600;
+  background-color: var(--marromEscuro);
+  color: var(--marromClaro);
+  padding: 15px 60px 15px 30px;
+  border-radius: 8px;
+  position: relative;
+  border: var(--marromEscuro) solid 2px;
+  transition: 0.5s;
+}
+
+.botao_banner1:hover{
+    box-shadow: 0px 0px 24px 1px rgba(133,84,56,0.53);
+}
+
+.botao_banner2 {
+  text-decoration: none;
+  color: var(--marromEscuro);
+  background-color: transparent;
+  border: var(--marromEscuro) solid 2px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.card_banner {
+  background-color: var(--marromMedio);
+  font-family: var(--fontDM);
+  position: relative;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.livros_card_banner {
+  position: relative;
+  height: 320px;
+}
+
+.span_card_banner1 {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--marromEscuro);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.span_card_banner2 {
+  font-family: var(--fontLora);
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 4px;
+  display: block;
+}
+
+.span_card_banner3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--marromEscuro);
+  display: block;
+}
+
+.circulo_card_banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background-color: var(--marromMedio);
+  transform: translate(-50%, -50%);
+}
+
+.livro1_card_banner,
+.livro2_card_banner {
+  position: absolute;
+  left: 10px;
+  border-radius: 20px;
+}
+
+.livro1_card_banner {
+  width: 200px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-80%, -50%) rotate(-6deg);
+  z-index: 1;
+
+}
+
+.livro2_card_banner {
+  width: 230px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-5%, -55%) rotate(4deg);
+  z-index: 2;
+  box-shadow: -10px 10px 26px -4px rgba(0,0,0,0.75);
+}
+
+.rodape_card_banner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card_banner svg {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- MEDIA --------- */
+
+@media screen and (max-width: 1060px) {
+  .nav_header {
+    display: none;
+  }
+
+  .box_busca input {
+    font-size: 8px;
+  }
+
+  .box_busca svg {
+    height: 12px;
+  }
+
+  .botao_entrar {
+    padding: 7px 20px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+
+  .banner_home {
+    height: auto;
+    min-height: 0;
+    padding: 40px 0;
+    overflow-x: hidden;
+  }
+
+  .banner_home .container_ger {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0 20px;
+    gap: 40px;
+  }
+
+  .box_texto_banner {
+    width: 100%;
+    max-width: none;
+    align-items: center;
+    text-align: center;
+  }
+
+  .botoes_banner {
+    justify-content: center;
+  }
+
+  .card_banner {
+    margin: 0 auto;
+    justify-self: center;
+    max-width: 480px;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .livros_card_banner {
+    height: auto;
+    aspect-ratio: 1 / 0.85;
+  }
+
+
+  .circulo_card_banner {
+    width: 72%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .livro1_card_banner,
+  .livro2_card_banner {
+    width: 40%;
+    height: auto;
+  }
+
+  .livro1_card_banner {
+    transform: translate(-100%, -50%) rotate(-6deg);
+  }
+
+  .livro2_card_banner {
+    transform: translate(-10%, -55%) rotate(4deg);
+  }
+
+  .card_banner {
+  justify-self: stretch;
+}
+
+.container_footer{
+  flex-direction: column;
+}
+
+.container_footer p{
+  text-align: center;
+}
+
+}
