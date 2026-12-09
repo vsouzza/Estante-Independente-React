@@ -18,30 +18,30 @@ function Catalogo(){
         </h1>
       </div>
       <div className="lista_generos">
-        <Link className="botao_genero botao_genero_ativo" to="/DetProdutos">
+        <Link className="botao_genero botao_genero_ativo" to="">
           Todos
         </Link>
-        <a className="botao_genero" href="#">
+        <Link className="botao_genero" to="">
           Romance
-        </a>
-        <a className="botao_genero" href="#">
+        </Link>
+        <Link className="botao_genero" to="">
           Ficção contemporânea
-        </a>
-        <a className="botao_genero" href="#">
+        </Link>
+        <Link className="botao_genero" to="">
           Fantasia
-        </a>
-        <a className="botao_genero" href="#">
+        </Link>
+        <Link className="botao_genero" to="">
           Mistério
-        </a>
-        <a className="botao_genero" href="#">
+        </Link>
+        <Link className="botao_genero" to="">
           Poesia
-        </a>
-        <a className="botao_genero" href="#">
-          Contos
-        </a>
-        <a className="botao_genero" href="#">
+        </Link>
+        <Link className="botao_genero" to="">
+          Suspense
+        </Link>
+        <Link className="botao_genero" to="">
           Não ficção
-        </a>
+        </Link>
       </div>
     </div>
   </section>
@@ -54,27 +54,27 @@ function Catalogo(){
       </div>
       <div className="barra_abas">
         <div className="lista_abas">
-          <a className="botao_aba botao_aba_ativo" href="#">
+          <Link className="botao_aba botao_aba_ativo" to="">
             Todos os livros
-          </a>
-          <a className="botao_aba" href="#">
+          </Link>
+          <Link className="botao_aba" to="">
             Incluídos na assinatura
-          </a>
-          <a className="botao_aba" href="#">
+          </Link>
+          <Link className="botao_aba" to="">
             Compra avulsa
-          </a>
+          </Link>
         </div>
         <span className="span_acervo2">E-books · Curadoria Estante Independente</span>
       </div>
       <div className="grade_livros">
         <article className="card_livro">
-          <a className="capa_livro" href="#">
+          <Link className="capa_livro" to="/detProdutos">
             <img
               src={oqueFicaDepoisDaChuva}
               alt="Capa do livro O que fica depois da chuva"
               loading="lazy"
             />
-          </a>
+          </Link>
           <div className="linha_livro">
             <span className="span_livro_genero">Romance</span>
             <span className="span_livro_nota">
@@ -106,13 +106,13 @@ function Catalogo(){
           </div>
         </article>
         <article className="card_livro">
-          <a className="capa_livro" href="#">
+          <Link className="capa_livro" to="/detProdutos">
             <img
               src={aCasaDasMares}
               alt="Capa do livro A casa das marés"
               loading="lazy"
             />
-          </a>
+          </Link>
           <div className="linha_livro">
             <span className="span_livro_genero">Ficção contemporânea</span>
             <span className="span_livro_nota">
@@ -146,13 +146,13 @@ function Catalogo(){
           </div>
         </article>
         <article className="card_livro">
-          <a className="capa_livro" href="#">
+          <Link className="capa_livro" to="/detProdutos">
             <img
               src={pequenoAtlasDoSilencio}
               alt="Capa do livro Pequeno atlas do silêncio"
               loading="lazy"
             />
-          </a>
+          </Link>
           <div className="linha_livro">
             <span className="span_livro_genero">Poesia</span>
             <span className="span_livro_nota">
@@ -184,13 +184,13 @@ function Catalogo(){
           </div>
         </article>
         <article className="card_livro">
-          <a className="capa_livro" href="#">
+          <Link className="capa_livro" to="/detProdutos">
             <img
               src={aCidadeQueDormeEmMim}
               alt="Capa do livro A cidade que dorme em mim"
               loading="lazy"
             />
-          </a>
+          </Link>
           <div className="linha_livro">
             <span className="span_livro_genero">Contos</span>
             <span className="span_livro_nota">
@@ -222,13 +222,13 @@ function Catalogo(){
           </div>
         </article>
         <article className="card_livro">
-          <a className="capa_livro" href="#">
+          <Link className="capa_livro" to="/detProdutos">
             <img
               src={ondeOTempoCriaRaizes}
               alt="Capa do livro Onde o tempo cria raízes"
               loading="lazy"
             />
-          </a>
+          </Link>
           <div className="linha_livro">
             <span className="span_livro_genero">Fantasia</span>
             <span className="span_livro_nota">

@@ -15,6 +15,7 @@ footer {
   font-family: var(--fontLora);
   font-size: 15px;
   color: var(--textoSuave);
+  margin: 0;
 }
 
 .nav_footer {
@@ -36,6 +37,7 @@ footer {
 .copy_footer {
   font-size: 12px;
   color: var(--cinzaMarrom);
+  margin: 0;
 }
 @media screen and (max-width: 768px) {
   .box_email {

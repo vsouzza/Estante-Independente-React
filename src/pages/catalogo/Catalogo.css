@@ -116,6 +116,11 @@ main {
   height: 16px;
 }
 
+.lista_generos{
+  display: grid;
+  grid: min(1fr), max(2fr);
+}
+
 .lista_generos,
 .lista_abas {
   display: flex;

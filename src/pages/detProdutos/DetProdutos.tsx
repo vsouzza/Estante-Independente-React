@@ -1,15 +1,10 @@
 import './DetProdutos.css'
 import aCasaDasMares from '../../assets/imgs/a-casa-das-mares.jpg'
+import { Link } from 'react-router-dom'
 
 function DetProdutos(){
     return(
-        <main className="container-main">
-  <div className="link_pg_inicial">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-      <path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" />
-    </svg>
-    <a href="">Voltar ao catálogo</a>
-  </div>
+        <main className="container_main">
   <div className="spans_main">
     <span>
       E-book - compra avulsa <br />
@@ -23,7 +18,7 @@ function DetProdutos(){
   <img src={aCasaDasMares} alt="Livro" />
   </div>
   <button className="button_main">
-    <a href="">Compra avulsa</a>
+    <Link to="">Compra avulsa</Link>
   </button>
   <div className="texts_main">
     <h1>A casa das marés</h1>
@@ -62,13 +57,13 @@ function DetProdutos(){
     <span>- 124 avaliações</span>
   </div>
   <div className="container_botao">
-    <a href="">comprar por R$32,90</a>
+    <Link to="">comprar por R$32,90</Link>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
       <path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" />
     </svg>
   </div>
   <div className="container_botao2">
-    <a href="">adicionar a biblioteca</a>
+    <Link to="">adicionar a biblioteca</Link>
   </div>
   <div className="textos_spans">
     <div className="conteudo-livro">

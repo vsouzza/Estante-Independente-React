@@ -19,7 +19,7 @@ function Home() {
           independentes, uma página de cada vez.
         </p>
         <div className="botoes_banner">
-          <Link className="botao_banner1" to="/catalogo">
+          <Link className="botao_banner1" to="/catalogo" viewTransition>
             Explorar o catálogo
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
               <path
