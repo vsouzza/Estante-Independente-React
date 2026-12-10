@@ -10,7 +10,7 @@ return (
    <Link to="/"><img src={logo} alt="Estante Independente" /></Link>
     
     <nav className="nav_header">
-      <a className="link_ativo" href="#">
+      <a className="link_ativo" >
         Descobrir
       </a>
       <Link to="/autores">Autores</Link>

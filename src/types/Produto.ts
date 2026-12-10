@@ -10,6 +10,8 @@ export type Produto = {
     precoAvulso: number;
     imagem: string;
     ativo: boolean;
+    descricaoCurta?: string;
+    descricaoLonga?: string;
 };
 
 export type ProdutoRequest = Omit<Produto, 'id'>;

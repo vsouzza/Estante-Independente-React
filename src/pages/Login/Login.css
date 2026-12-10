@@ -215,7 +215,7 @@ body {
   width: 185px;
   border-radius: 3px;
   transform: rotate(-7deg);
-  box-shadow: 10px 16px 26px rgba(50, 30, 20, 0.35);
+  box-shadow: 0 0 19px 3px rgba(0, 0, 0, 0.48);
 }
 
 .painel_rodape {
