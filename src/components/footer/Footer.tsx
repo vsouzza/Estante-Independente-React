@@ -10,7 +10,7 @@ function Footer() {
                     <a href="#">Termos de uso</a>
                     <a href="#">Privacidade</a>
                 </nav>
-                <p className="copy_footer">© 2026 Entrelinhas</p>
+                <p className="copy_footer">© 2026 Estante Independente</p>
             </div>
         </footer>
     );

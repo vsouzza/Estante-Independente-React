@@ -1,0 +1,256 @@
+:root {
+  --textoEscuro: #4a3a30;
+  --textoSuave: #7d6e63;
+  --cinzaMarrom: #9a8b7e;
+  --campo: #fffcf5;
+  --bordaCampo: #e6dccd;
+  --marromCirculo: #e5d9c7;
+  --linhaPainel: #dccfbb;
+}
+
+body {
+  background-color: var(--marromClaro);
+  font-family: var(--fontDM);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--textoEscuro);
+}
+
+.container_main {
+  display: grid;
+  grid-template-columns: minmax(0, 415px) minmax(0, 558px);
+  column-gap: 230px;
+  align-items: start;
+  padding: 56px 0;
+}
+
+.sobretitulo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--marromEscuro);
+}
+
+.texto_apoio {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--textoSuave);
+}
+
+.box_form h1 {
+  margin: 8px 0 14px;
+  font-family: var(--fontLora);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+}
+
+.form_envio {
+  margin-top: 28px;
+}
+
+.campo_form {
+  margin-bottom: 20px;
+}
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+}
+
+.botao_conectado{
+  display: flex;
+  gap: 10px ;
+  color: var(--cinzaMarrom);
+}
+
+.botao_conectado input{
+  accent-color: var(--marromEscuro);
+}
+
+.esqueci_senha a {
+  color: var(--marromEscuro);
+  text-decoration: none;
+  font-weight: 600;
+
+}
+
+.campo_form label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--textoEscuro);
+}
+
+.campo_form input,
+.campo_form textarea,
+.campo_arquivo {
+  width: 100%;
+  height: 45px;
+  padding: 0 16px;
+  background-color: var(--campo);
+  border: 1px solid var(--bordaCampo);
+  border-radius: 7px;
+  font-family: var(--fontDM);
+  font-size: 14px;
+  color: var(--textoEscuro);
+  transition: 0.7s ease;
+}
+
+.campo_form input::placeholder,
+.campo_form textarea::placeholder {
+  color: var(--cinzaMarrom);
+}
+
+.campo_form input:focus,
+.campo_form textarea:focus,
+.campo_arquivo:focus-within {
+  outline: none;
+  border-color: var(--marromEscuro);
+}
+
+.campo_form textarea {
+  height: 110px;
+  padding: 14px 16px;
+  line-height: 1.5;
+  resize: none;
+}
+
+.box_email,
+.box_senha {
+  position: relative;
+}
+
+.box_email input {
+  padding-right: 46px;
+}
+
+.box_email svg,
+.box_senha svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--textoSuave);
+  cursor: pointer;
+}
+
+.campo_arquivo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--cinzaMarrom);
+  cursor: pointer;
+}
+
+.campo_arquivo input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.botao_enviar {
+  width: 100%;
+  height: 42px;
+  margin-top: 8px;
+  background-color: var(--marromEscuro);
+  color: var(--marromClaro);
+  border: var(--marromEscuro) 1px solid;
+  border-radius: 7px;
+  font-family: var(--fontDM);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.7s ease-out;
+}
+
+.botao_enviar:hover {
+  background-color: transparent;
+  color: var(--marromEscuro);
+  transform: scale(1.03);
+}
+
+.box_painel {
+  padding: 36px 38px 40px;
+  background-color: var(--marromMedio);
+  border-radius: 20px;
+}
+
+.box_painel h2 {
+  margin: 20px 0;
+  font-family: var(--fontLora);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--textoEscuro);
+}
+
+.box_painel .texto_apoio {
+  max-width: 400px;
+}
+
+.box_circulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 278px;
+  height: 278px;
+  margin: 30px auto 0;
+  background-color: var(--marromCirculo);
+  border-radius: 50%;
+}
+
+.box_circulo img {
+  width: 185px;
+  border-radius: 3px;
+  transform: rotate(-7deg);
+  box-shadow: 10px 16px 26px rgba(50, 30, 20, 0.35);
+}
+
+.painel_rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: var(--linhaPainel) solid 1px;
+}
+
+.painel_frase {
+  font-family: var(--fontLora);
+  font-size: 17px;
+  color: var(--textoEscuro);
+}
+
+.painel_detalhe {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--textoSuave);
+}
+
+.painel_rodape svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--marromEscuro);
+}
+
+
+
+@media (max-width: 1000px) {
+  .container_main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+  }
+}
