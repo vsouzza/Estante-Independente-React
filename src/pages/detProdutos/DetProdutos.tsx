@@ -9,7 +9,12 @@ import avaliacaoService from "../../services/avaliacaoService";
 import { urlImagem } from "../../services/api";
 import { formatarNota, formatarPreco } from "../../utils/formatadores";
 
-const LINK_COMPRA = "https://w.app/estanteindependente";
+const WHATSAPP_NUMERO = "5511976277500";
+
+function criarLinkCompra(titulo: string) {
+  const mensagem = `Olá! Gostaria de adquirir o livro ${titulo}!`;
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+}
 
 type Status = "carregando" | "pronto" | "nao_encontrado" | "erro";
 
@@ -214,7 +219,7 @@ function DetProdutos() {
               <div className="acoes_detalhe">
                 <a
                   className="botao_comprar"
-                  href={LINK_COMPRA}
+                  href={criarLinkCompra(livro.titulo)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

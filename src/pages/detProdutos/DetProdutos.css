@@ -196,7 +196,7 @@
 
 .botao_comprar {
   background-color: var(--marromEscuro);
-  border: var(--marromEscuro) 1px solid;
+  border: var(--marromEscuro) 3px solid;
   color: var(--marromClaro);
 }
 

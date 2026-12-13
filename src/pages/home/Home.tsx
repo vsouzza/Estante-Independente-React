@@ -28,7 +28,7 @@ function Home() {
               />
             </svg>
           </Link>
-          <Link className="botao_banner2" to="/PubLivro">
+          <Link className="botao_banner2" to="/Formulario">
             Publicar meu livro
           </Link>
         </div>
@@ -61,7 +61,6 @@ function Home() {
               Duas estrelas, duas formas de sentir
             </span>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 16a240 240 0 1 1 0 480 240 240 0 1 1 0-480zm0 496a256 256 0 1 0 0-512 256 256 0 1 0 0 512zm93.7-250.3l5.7-5.7-5.7-5.7-72-72-5.7-5.7-11.3 11.3 5.7 5.7 58.3 58.3-164.7 0 0 16 164.7 0-64 64 11.3 11.3 77.7-77.7z"/></svg>
         </div>
       </div>
     </div>

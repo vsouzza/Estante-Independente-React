@@ -4,6 +4,16 @@
  padding: 0;
  }
 
+ html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
  :root {
  --corPrincipal: #fff4f4;
  --corSecundaria: #fdf8f8;
