@@ -1,13 +1,18 @@
 import "./DetProdutos.css";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { isAxiosError } from "axios";
 import type { Produto } from "../../types/Produto";
+import type { Categoria } from "../../types/Categoria";
 import produtoService from "../../services/produtoService";
 import categoriaService from "../../services/categoriaService";
 import avaliacaoService from "../../services/avaliacaoService";
 import { urlImagem } from "../../services/api";
 import { formatarNota, formatarPreco } from "../../utils/formatadores";
+import BotaoFavorito from "../../components/botaoFavorito/BotaoFavorito";
+import { useFavoritos } from "../../hooks/useFavoritos";
+import { useUsuario } from "../../hooks/useUsuario";
+import { useExcluirLivro } from "../../hooks/useExcluirLivro";
 
 const WHATSAPP_NUMERO = "5511976277500";
 
@@ -44,6 +49,12 @@ function Mensagem({ titulo, texto, mostrarVoltar = false }: MensagemProps) {
 
 function DetProdutos() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const usuario = useUsuario();
+  const favoritos = useFavoritos();
+  const { pedirExclusao, modais } = useExcluirLivro({
+    aoTerminar: () => navigate("/Catalogo"),
+  });
   const [livro, setLivro] = useState<Produto | null>(null);
   const [genero, setGenero] = useState("");
   const [totalAvaliacoes, setTotalAvaliacoes] = useState(0);
@@ -74,7 +85,7 @@ function DetProdutos() {
         }
 
         const categoria = categorias.find(
-          (item: { id: any; }) => item.id === dadosLivro.generoId,
+          (item: Categoria) => item.id === dadosLivro.generoId,
         );
 
         setLivro(dadosLivro);
@@ -132,7 +143,7 @@ function DetProdutos() {
     );
   }
 
-  const incluido = livro.incluidoNaAssinatura;
+  const ehAutor = usuario?.perfil === "autor";
   const preco = formatarPreco(livro.precoAvulso);
   const textoAvaliacoes =
     totalAvaliacoes === 0
@@ -155,7 +166,7 @@ function DetProdutos() {
               Voltar ao catálogo
             </Link>
             <span className="span_detalhe_tipo">
-              E-book · {incluido ? "Assinatura" : "Compra avulsa"}
+              E-book
             </span>
           </div>
         </div>
@@ -172,17 +183,6 @@ function DetProdutos() {
             </div>
 
             <div className="info_detalhe">
-              <div className="topo_info_detalhe">
-                <span className="selo_detalhe">
-                  {incluido ? "Incluído na assinatura" : "Compra avulsa"}
-                </span>
-                <span className="span_detalhe_aviso">
-                  {incluido
-                    ? "Incluído na assinatura mensal"
-                    : "Não incluído na assinatura mensal"}
-                </span>
-              </div>
-
               <h1 className="titulo_detalhe">{livro.titulo}</h1>
 
               {livro.descricaoCurta && (
@@ -223,7 +223,7 @@ function DetProdutos() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {incluido ? "Ler com assinatura" : `Comprar por ${preco}`}
+                  Comprar por {preco}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -232,7 +232,32 @@ function DetProdutos() {
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
                 </a>
+                {favoritos.podeFavoritar && (
+                  <BotaoFavorito
+                    variante="detalhe"
+                    titulo={livro.titulo}
+                    favoritado={favoritos.ids.has(livro.id)}
+                    onAlternar={() => favoritos.alternar(livro.id)}
+                  />
+                )}
               </div>
+
+              {ehAutor && (
+                <div className="acoes_autor_detalhe">
+                  <Link className="botao_editar_detalhe" to={`/formulario/${livro.id}`}>
+                    Editar livro
+                  </Link>
+                  {livro.autorId === usuario?.id && (
+                    <button
+                      type="button"
+                      className="botao_excluir_detalhe"
+                      onClick={() => pedirExclusao(livro)}
+                    >
+                      Excluir livro
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -247,9 +272,7 @@ function DetProdutos() {
                 <p className="texto_secao">{livro.descricaoLonga}</p>
               )}
               <p className="texto_secao">
-                {incluido
-                  ? `Este e-book está incluído na assinatura mensal, então você lê o arquivo digital na sua biblioteca sem custo adicional. Se preferir ter o título como seu, também é possível comprá-lo por ${preco}.`
-                  : "Ao comprar este e-book, você acessa o arquivo digital na sua biblioteca e apoia diretamente quem escreveu a obra. O livro não está incluído na assinatura mensal, então é uma compra individual para quem quer ter o título como seu."}
+                Ao comprar este e-book, você acessa o arquivo digital na sua biblioteca e apoia diretamente quem escreveu a obra.
               </p>
             </div>
 
@@ -283,6 +306,7 @@ function DetProdutos() {
           </div>
         </div>
       </section>
+      {modais}
     </main>
   );
 }

@@ -68,8 +68,43 @@ header a {
   color: var(--marromClaro);
   padding: 15px 40px;
   border-radius: 10px;
+  border: var(--marromEscuro) 2px solid;
+  font-family: var(--fontDM);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
   display: inline-block;
-  transition: 0.5s ease-out;
+  transition: 0.4s ease-in-out;
+}
+
+.sessao_header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.saudacao_header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--textoSuave);
+  white-space: nowrap;
+}
+
+.saudacao_header small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--marromEscuro);
+}
+
+.nav_header a.link_ativo {
+  color: var(--marromEscuro);
 }
 
 .box_busca input {
@@ -108,6 +143,24 @@ header a {
   outline: none;
 }
 
+.box_busca .botao_busca {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+}
+
+.box_busca .botao_busca:focus-visible {
+  outline: 2px solid var(--marromEscuro);
+  outline-offset: -2px;
+}
+
 .nav_header a:hover {
   color: var(--marromEscuro);
   transform: scale(1.15);
@@ -116,7 +169,7 @@ header a {
 .botao_entrar:hover {
   transform: scale(1.08);
   background-color: transparent;
-  border: var(--marromEscuro) 1px solid;
+  border: var(--marromEscuro) 2px solid;
   color: var(--marromEscuro);
 }
 
@@ -130,7 +183,22 @@ header a {
     padding: 16px 0;
   }
 
+  .container_header {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
   .nav_header {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav_header a {
+    margin: 4px 16px;
+    font-size: 15px;
+  }
+
+  .saudacao_header {
     display: none;
   }
 

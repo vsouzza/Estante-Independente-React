@@ -33,7 +33,7 @@ const secoes: Secao[] = [
     paragrafos: ["Utilizamos suas informações para:"],
     itens: [
       "Criar e manter a sua conta;",
-      "Processar compras e assinaturas;",
+      "Processar compras;",
       "Oferecer atendimento e responder às suas dúvidas;",
       "Melhorar o catálogo e a experiência de navegação;",
       "Cumprir obrigações legais.",

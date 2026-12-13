@@ -1,0 +1,73 @@
+.botao_favorito {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--fontDM);
+  color: #855438;
+  background-color: rgba(248, 244, 236, 0.94);
+  border: 1px solid rgba(133, 84, 56, 0.25);
+  transition: 0.3s ease;
+}
+
+.botao_favorito svg {
+  width: 18px;
+  height: 18px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: 0.3s ease;
+}
+
+.botao_favorito:hover {
+  border-color: #855438;
+}
+
+.botao_favorito:focus-visible {
+  outline: 2px solid #855438;
+  outline-offset: 2px;
+}
+
+.botao_favorito_ativo {
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.35);
+}
+
+.botao_favorito_ativo svg {
+  fill: currentColor;
+}
+
+.botao_favorito_capa {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(60, 35, 20, 0.25);
+}
+
+.botao_favorito_capa:hover {
+  transform: scale(1.1);
+}
+
+.botao_favorito_detalhe {
+  padding: 16px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: transparent;
+  border: #cdb9a3 3px solid;
+}
+
+.botao_favorito_detalhe:hover {
+  background-color: #efe6d8;
+}
+
+.botao_favorito_detalhe.botao_favorito_ativo {
+  background-color: #fbeae6;
+  border-color: #e8b9ae;
+}

@@ -10,7 +10,7 @@ function RolagemSuave() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
     lenisRef.current = lenis;
 
     return () => {

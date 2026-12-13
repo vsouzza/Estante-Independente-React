@@ -8,6 +8,12 @@
   scroll-behavior: smooth;
 }
 
+/* O efeito de mola no fim da página é feito pelo MolaScroll; sem isto o navegador também faria o dele. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

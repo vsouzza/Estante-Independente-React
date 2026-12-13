@@ -14,23 +14,13 @@ type Grupo = {
 
 const grupos: Grupo[] = [
   {
-    id: "compras-e-assinatura",
-    titulo: "Compras e assinatura",
+    id: "compras",
+    titulo: "Compras",
     perguntas: [
-      {
-        pergunta: "Qual a diferença entre assinatura e compra avulsa?",
-        resposta:
-          "Os livros marcados como “Incluído na assinatura” podem ser lidos com a assinatura mensal. Os livros de compra avulsa não fazem parte do plano: são comprados individualmente e ficam com você.",
-      },
       {
         pergunta: "Como compro um livro?",
         resposta:
           "Abra a página do livro e clique no botão de compra. Você será levado ao WhatsApp, com uma mensagem pronta citando o título escolhido, para conversar com a nossa equipe e concluir a compra.",
-      },
-      {
-        pergunta: "Posso comprar um livro que já está na assinatura?",
-        resposta:
-          "Pode. Nos livros incluídos na assinatura, o valor para compra avulsa aparece logo abaixo do botão de leitura, para quem prefere ter o título como seu.",
       },
     ],
   },
@@ -60,6 +50,16 @@ const grupos: Grupo[] = [
           "Os e-books ficam disponíveis como arquivo digital na sua biblioteca, prontos para ler quando você quiser.",
       },
       {
+        pergunta: "Como favorito um livro?",
+        resposta:
+          "Entre na sua conta de leitor e toque no coração que aparece sobre a capa do livro (ou na página dele). Os livros favoritos ficam guardados na página Biblioteca, no menu do topo.",
+      },
+      {
+        pergunta: "Sou autor. Como publico, edito ou excluo um livro?",
+        resposta:
+          "Entre com a sua conta de autor e use o botão “Publicar meu livro” na página inicial. Nos livros do catálogo, os botões “Editar” e “Excluir” aparecem para quem tem conta de autor.",
+      },
+      {
         pergunta: "Como funcionam as notas e avaliações?",
         resposta:
           "Cada livro mostra a nota média e o número de avaliações deixadas por quem já leu, para ajudar você a escolher a próxima história.",
@@ -77,7 +77,7 @@ function Ajuda() {
           <h1 className="titulo_institucional">Como podemos ajudar?</h1>
           <p className="descricao_institucional">
             Reunimos aqui as respostas para as dúvidas mais comuns sobre
-            compras, assinatura, conta e leitura. Se não encontrar o que
+            compras, conta e leitura. Se não encontrar o que
             procura, é só chamar a gente.
           </p>
         </div>

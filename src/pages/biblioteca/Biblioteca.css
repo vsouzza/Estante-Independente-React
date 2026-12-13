@@ -1,0 +1,53 @@
+.biblioteca_vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  text-align: center;
+  background-color: #fffdf9;
+  border: var(--marromMedio) 1px solid;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(60, 35, 20, 0.05);
+}
+
+.biblioteca_vazia svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--marromEscuro);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.biblioteca_vazia h2 {
+  font-family: var(--fontLora);
+  font-size: clamp(20px, 4vw, 24px);
+  font-weight: 500;
+  color: #1c1612;
+}
+
+.biblioteca_vazia p {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--textoSuave);
+}
+
+.botao_biblioteca_vazia {
+  margin-top: 8px;
+  padding: 13px 26px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--marromClaro);
+  background-color: var(--marromEscuro);
+  border: var(--marromEscuro) 2px solid;
+  border-radius: 8px;
+  transition: 0.4s ease;
+}
+
+.botao_biblioteca_vazia:hover {
+  background-color: transparent;
+  color: var(--marromEscuro);
+}

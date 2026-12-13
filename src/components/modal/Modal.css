@@ -1,0 +1,198 @@
+.modal_fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(28, 22, 18, 0.5);
+  animation: modal_fundo_entrada 0.2s ease-out;
+}
+
+.modal_caixa {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 380px);
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  background-color: #f8f4ec;
+  border: 1px solid #efe6d8;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(60, 35, 20, 0.35);
+  font-family: "DM Sans", sans-serif;
+  animation: modal_caixa_entrada 0.25s ease-out;
+}
+
+.modal_caixa:focus {
+  outline: none;
+}
+
+.modal_icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #efe6d8;
+  color: #855438;
+}
+
+.modal_sucesso .modal_icone {
+  background-color: #e3ecd9;
+  color: #4d6b35;
+}
+
+.modal_icone svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.modal_mensagem {
+  font-family: "Lora", serif;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #4a3a30;
+}
+
+.modal_botao {
+  min-width: 120px;
+  height: 42px;
+  margin-top: 4px;
+  padding: 0 28px;
+  background-color: #855438;
+  color: #f8f4ec;
+  border: 1px solid #855438;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.4s ease;
+}
+
+.modal_botao:hover,
+.modal_botao:focus-visible {
+  background-color: transparent;
+  color: #855438;
+  outline: none;
+}
+
+.modal_progresso {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 100%;
+  background-color: #855438;
+  transform-origin: left;
+  animation-name: modal_progresso;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.modal_sucesso .modal_progresso {
+  background-color: #4d6b35;
+}
+
+@keyframes modal_progresso {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes modal_fundo_entrada {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal_caixa_entrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal_fundo,
+  .modal_caixa {
+    animation: none;
+  }
+}
+
+/* ---------- Confirmação (exclusão) ---------- */
+
+.modal_confirmacao {
+  width: min(100%, 420px);
+}
+
+.modal_confirmacao .modal_icone {
+  background-color: #f6e1dc;
+  color: #a33a28;
+}
+
+.modal_detalhe {
+  margin-top: -6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6b5a4d;
+}
+
+.modal_acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.modal_acoes .modal_botao {
+  margin-top: 0;
+}
+
+.modal_botao_secundario {
+  background-color: transparent;
+  color: #855438;
+}
+
+.modal_botao_secundario:hover,
+.modal_botao_secundario:focus-visible {
+  background-color: #efe6d8;
+  color: #855438;
+}
+
+.modal_botao_perigo {
+  background-color: #a33a28;
+  border-color: #a33a28;
+}
+
+.modal_botao_perigo:hover,
+.modal_botao_perigo:focus-visible {
+  background-color: transparent;
+  color: #a33a28;
+}
+
+.modal_botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

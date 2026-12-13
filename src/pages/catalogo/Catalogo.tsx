@@ -1,22 +1,84 @@
 import "./Catalogo.css";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { Produto } from "../../types/Produto";
+import type { Categoria } from "../../types/Categoria";
 import produtoService from "../../services/produtoService";
+import categoriaService from "../../services/categoriaService";
+import { normalizarTexto } from "../../utils/formatadores";
+import Modal from "../../components/modal/Modal";
+import CardLivro from "../../components/cardLivro/CardLivro";
+import { useFavoritos } from "../../hooks/useFavoritos";
+import { useUsuario } from "../../hooks/useUsuario";
+import { useExcluirLivro } from "../../hooks/useExcluirLivro";
+
+type Status = "carregando" | "pronto" | "erro";
 
 function Catalogo() {
   const [produtos, setProdutos] = useState<Produto[]>([]);
+  const [categorias, setCategorias] = useState<Categoria[]>([]);
+  const [status, setStatus] = useState<Status>("carregando");
+  const [params, setParams] = useSearchParams();
+  const usuario = useUsuario();
+  const favoritos = useFavoritos();
+  const { pedirExclusao, modais } = useExcluirLivro({
+    aoExcluir: (livro) =>
+      setProdutos((atual) => atual.filter((item) => item.id !== livro.id)),
+  });
 
-  function listarProdutos() {
-    try {
-      produtoService.listar().then((lista) => {
-        (setProdutos(lista), console.log(lista));
-      });
-    } catch (error) {}
-  }
   useEffect(() => {
-    listarProdutos();
+    let ativo = true;
+
+    Promise.all([produtoService.listar(), categoriaService.listar()])
+      .then(([listaProdutos, listaCategorias]) => {
+        if (!ativo) return;
+        setProdutos(listaProdutos.filter((livro) => livro.ativo));
+        setCategorias(listaCategorias);
+        setStatus("pronto");
+      })
+      .catch(() => {
+        if (ativo) setStatus("erro");
+      });
+
+    return () => {
+      ativo = false;
+    };
   }, []);
+
+  // Filtros vindos da URL: /Catalogo?busca=texto ou /Catalogo?genero=romance
+  const busca = (params.get("busca") ?? "").trim();
+  const generoSelecionado = params.get("genero") ?? "";
+
+  function nomeDoGenero(generoId: number) {
+    return categorias.find((categoria) => categoria.id === generoId)?.nome ?? "";
+  }
+
+  let filtrados = produtos;
+  if (busca) {
+    const termos = normalizarTexto(busca).split(/\s+/);
+    filtrados = produtos.filter((livro) => {
+      const texto = normalizarTexto(
+        `${livro.titulo} ${livro.autor} ${nomeDoGenero(livro.generoId)}`,
+      );
+      return termos.every((termo) => texto.includes(termo));
+    });
+  } else if (generoSelecionado) {
+    const categoria = categorias.find(
+      (item) => item.identificador === generoSelecionado,
+    );
+    filtrados = produtos.filter((livro) => livro.generoId === categoria?.id);
+  }
+
+  // Filtro sem nenhum livro: avisa e volta a mostrar todos.
+  const semResultado =
+    status === "pronto" && Boolean(busca || generoSelecionado) && filtrados.length === 0;
+  const livrosExibidos = semResultado ? produtos : filtrados;
+  const todosAtivo = semResultado || (!busca && !generoSelecionado);
+
+  function fecharAviso() {
+    setParams({}, { replace: true });
+  }
+
   return (
     <main>
       <section className="generos_catalogo">
@@ -27,30 +89,29 @@ function Catalogo() {
             </h1>
           </div>
           <div className="lista_generos">
-            <Link className="botao_genero botao_genero_ativo" to="">
+            <Link
+              className={`botao_genero${todosAtivo ? " botao_genero_ativo" : ""}`}
+              to="/Catalogo"
+              aria-current={todosAtivo ? "true" : undefined}
+            >
               Todos
             </Link>
-            <Link className="botao_genero" to="">
-              Romance
-            </Link>
-            <Link className="botao_genero" to="">
-              Ficção contemporânea
-            </Link>
-            <Link className="botao_genero" to="">
-              Fantasia
-            </Link>
-            <Link className="botao_genero" to="">
-              Mistério
-            </Link>
-            <Link className="botao_genero" to="">
-              Poesia
-            </Link>
-            <Link className="botao_genero" to="">
-              Suspense
-            </Link>
-            <Link className="botao_genero" to="">
-              Não ficção
-            </Link>
+            {categorias.map((categoria) => {
+              const ativo =
+                !semResultado &&
+                !busca &&
+                generoSelecionado === categoria.identificador;
+              return (
+                <Link
+                  key={categoria.id}
+                  className={`botao_genero${ativo ? " botao_genero_ativo" : ""}`}
+                  to={`/Catalogo?genero=${categoria.identificador}`}
+                  aria-current={ativo ? "true" : undefined}
+                >
+                  {categoria.nome}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -62,70 +123,56 @@ function Catalogo() {
                 Sua próxima leitura{" "}
                 <span className="comeca_aqui">começa aqui.</span>
               </h2>
-            </div>
-          </div>
-          <div className="barra_abas">
-            <div className="lista_abas">
-              <Link className="botao_aba botao_aba_ativo" to="">
-                Todos os livros
-              </Link>
-              <Link className="botao_aba" to="">
-                Incluídos na assinatura
-              </Link>
-              <Link className="botao_aba" to="">
-                Compra avulsa
-              </Link>
+              {busca && !semResultado && (
+                <p className="resumo_busca" role="status">
+                  {filtrados.length === 1
+                    ? "1 livro encontrado"
+                    : `${filtrados.length} livros encontrados`}{" "}
+                  para “{busca}” ·{" "}
+                  <Link to="/Catalogo">limpar busca</Link>
+                </p>
+              )}
             </div>
             <span className="span_acervo2">
               E-books · Curadoria Estante Independente
             </span>
           </div>
+          {status === "carregando" && (
+            <p className="aviso_catalogo" role="status">Carregando livros...</p>
+          )}
+          {status === "erro" && (
+            <p className="aviso_catalogo" role="alert">
+              Não foi possível carregar o catálogo. Verifique se a API está rodando
+              em http://localhost:3000 e tente novamente.
+            </p>
+          )}
           <div className="grade_livros">
-            {produtos.map((livro) => (
-              <article className="card_livro" key={livro.id}>
-                <Link className="capa_livro" to={`/DetProdutos/${livro.id}`}>
-                  <img
-                    src={`http://localhost:3000${livro.imagem}`}
-                    alt={`Capa do livro ${livro.titulo}`}
-                    loading="lazy"
-                  />
-                </Link>
-                <div className="linha_livro">
-                  <span className="span_livro_genero">{livro.generoId}</span>
-                  <span className="span_livro_nota">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
-                    </svg>
-                    {livro.nota}
-                  </span>
-                </div>
-                <h3 className="titulo_livro">{livro.titulo}</h3>
-                <p className="autor_livro">{livro.autor}</p>
-                <span className="selo_livro">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
-                  </svg>
-                  {livro.incluidoNaAssinatura}
-                </span>
-                <div className="preco_livro">
-                  <span className="span_livro_preco1"></span>
-                  <span className="span_livro_preco2">
-                    Ou compre por R${livro.precoAvulso}
-                  </span>
-                </div>
-              </article>
+            {livrosExibidos.map((livro) => (
+              <CardLivro
+                key={livro.id}
+                livro={livro}
+                genero={nomeDoGenero(livro.generoId)}
+                podeFavoritar={favoritos.podeFavoritar}
+                favoritado={favoritos.ids.has(livro.id)}
+                onFavoritar={favoritos.alternar}
+                ehAutor={usuario?.perfil === "autor"}
+                podeExcluir={usuario?.perfil === "autor" && livro.autorId === usuario.id}
+                onExcluir={pedirExclusao}
+              />
             ))}
           </div>
         </div>
       </section>
+      <Modal
+        aberto={semResultado}
+        mensagem={
+          busca
+            ? "Nenhum livro encontrado! :("
+            : "Nenhum livro deste gênero foi encontrado."
+        }
+        onFechar={fecharAviso}
+      />
+      {modais}
     </main>
   );
 }

@@ -1,241 +1,462 @@
+/* Todas as regras desta página ficam sob .pagina_cadastro ou usam o prefixo cad_,
+   para não interferir (nem sofrer interferência) da página de Login, que usa nomes parecidos. */
 
+.pagina_cadastro {
+  --cad-texto: #4a3a30;
+  --cad-suave: #7d6e63;
+  --cad-claro: #9a8b7e;
+  --cad-campo: #fffcf5;
+  --cad-borda: #e6dccd;
+  --cad-borda-forte: #cdb9a3;
+  --cad-marrom: #855438;
+  --cad-marrom-escuro: #6e3f27;
+  --cad-fundo: #f8f4ec;
+  --cad-fundo-medio: #efe6d8;
+  --cad-circulo: #e5d9c7;
+  --cad-linha: #dccfbb;
+  --cad-erro: #a33a28;
+  --cad-erro-borda: #d9877a;
 
-:root {
-  --marromClaro: #f8f4ec;
-  --marromMedio: #efe6d8;
-  --marromEscuro: #855438;
-  --fontDM: "DM Sans", sans-serif;
-  --fontLora: "Lora", serif;
-}
-
-
-.container_ger {
-  /* background-color: var(--marromClaro); */
-  font-family: var(--fontDM);
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--textoEscuro);
-}
-
-
-.container_main {
   display: grid;
-  grid-template-columns: minmax(0, 510px) minmax(0, 558px);
-  column-gap: 130px;
-  padding: 56px 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  column-gap: 96px;
+  align-items: start;
+  padding: 56px 0 72px;
+  font-family: var(--fontDM);
+  color: var(--cad-texto);
 }
 
-/*  ------------ main ---------------- */
+/* ---------- Coluna do formulário ---------- */
 
-
-.sobretitulo {
+.cad_sobretitulo {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: var(--marromEscuro);
+  color: var(--cad-marrom);
 }
 
-.texto_apoio {
+.cad_apoio {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--textoSuave);
+  color: var(--cad-suave);
 }
 
-
-.box_form h1 {
+.cad_formulario h1 {
   margin: 8px 0 14px;
   font-family: var(--fontLora);
   font-weight: 400;
   font-size: 34px;
   line-height: 1.2;
-  color: var(--textoEscuro);
+  color: var(--cad-texto);
 }
 
-.form_envio {
-  margin-top: 28px;
+.cad_form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 32px;
 }
 
-.campo_form {
-  margin-bottom: 20px;
+.cad_campo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-.campo_form label {
-  display: block;
+.cad_campo label,
+.cad_rotulo {
   margin-bottom: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--textoEscuro);
+  color: var(--cad-texto);
 }
 
-.campo_form input,
-.campo_form textarea,
-.campo_arquivo {
+.cad_linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.cad_entrada {
   width: 100%;
   height: 45px;
   padding: 0 16px;
-  background-color: var(--campo);
-  border: 1px solid var(--bordaCampo);
+  background-color: var(--cad-campo);
+  border: 1px solid var(--cad-borda);
   border-radius: 7px;
   font-family: var(--fontDM);
   font-size: 14px;
-  color: var(--textoEscuro);
-  transition: 0.7s ease;
+  color: var(--cad-texto);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.campo_form input::placeholder,
-.campo_form textarea::placeholder {
-  color: var(--cinzaMarrom);
+.cad_entrada::placeholder {
+  color: var(--cad-claro);
 }
 
-.campo_form input:focus,
-.campo_form textarea:focus,
-.campo_arquivo:focus-within {
+.cad_entrada:hover {
+  border-color: var(--cad-borda-forte);
+}
+
+.cad_entrada:focus {
   outline: none;
-  border-color: var(--marromEscuro);
+  border-color: var(--cad-marrom);
+  box-shadow: 0 0 0 3px rgba(133, 84, 56, 0.14);
 }
 
-.campo_form textarea {
-  height: 110px;
-  padding: 14px 16px;
+.cad_select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d6e63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+.cad_texto {
+  height: auto;
+  padding: 13px 16px;
   line-height: 1.5;
-  resize: none;
+  resize: vertical;
 }
 
-.box_email {
+.cad_texto_longo {
+  min-height: 150px;
+}
+
+.cad_contador {
+  align-self: flex-end;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--cad-claro);
+}
+
+.cad_preco {
   position: relative;
 }
 
-.box_email input {
-  padding-right: 46px;
-}
-
-.box_email svg {
+.cad_preco span {
   position: absolute;
-  right: 16px;
+  left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  color: var(--textoSuave);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cad-suave);
   pointer-events: none;
 }
 
-.campo_arquivo {
-  position: relative;
+.cad_preco .cad_entrada {
+  padding-left: 42px;
+}
+
+/* ---------- Erros ---------- */
+
+.cad_invalido,
+.cad_invalido:hover {
+  border-color: var(--cad-erro-borda);
+}
+
+.cad_invalido:focus {
+  border-color: var(--cad-erro);
+  box-shadow: 0 0 0 3px rgba(163, 58, 40, 0.14);
+}
+
+.cad_erro {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cad-erro);
+}
+
+.cad_erro_envio {
+  padding: 11px 14px;
+  background-color: #fbeae6;
+  border: 1px solid #e8b9ae;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cad-erro);
+}
+
+/* ---------- Área de envio da capa ---------- */
+
+.cad_area {
   display: flex;
   align-items: center;
-  color: var(--cinzaMarrom);
+  justify-content: center;
+  min-height: 150px;
+  padding: 20px;
+  background-color: var(--cad-campo);
+  border: 2px dashed var(--cad-borda-forte);
+  border-radius: 12px;
   cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.campo_arquivo input {
+.cad_area:hover {
+  border-color: var(--cad-marrom);
+  background-color: #fbf6ea;
+}
+
+.cad_area:focus-visible {
+  outline: none;
+  border-color: var(--cad-marrom);
+  box-shadow: 0 0 0 3px rgba(133, 84, 56, 0.14);
+}
+
+.cad_area_ativa,
+.cad_area_ativa:hover {
+  border-style: solid;
+  border-color: var(--cad-marrom);
+  background-color: var(--cad-fundo-medio);
+}
+
+.cad_area.cad_invalido {
+  border-color: var(--cad-erro-borda);
+}
+
+.cad_arquivo {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: none;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
   opacity: 0;
-  cursor: pointer;
+  pointer-events: none;
 }
 
-.botao_enviar {
+.cad_area_vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.cad_area_vazia svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 4px;
+  fill: none;
+  stroke: var(--cad-marrom);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cad_area_vazia p {
+  font-size: 14px;
+  color: var(--cad-texto);
+}
+
+.cad_area_vazia strong {
+  color: var(--cad-marrom);
+  font-weight: 600;
+}
+
+.cad_area_vazia span {
+  font-size: 12px;
+  color: var(--cad-claro);
+}
+
+.cad_arquivo_escolhido {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   width: 100%;
-  height: 42px;
-  margin-top: 8px;
-  background-color: var(--marromEscuro);
-  color: var(--marromClaro);
-  border: var(--marromEscuro) 1px solid;
+}
+
+.cad_arquivo_escolhido img {
+  flex-shrink: 0;
+  width: 64px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(60, 35, 20, 0.25);
+}
+
+.cad_arquivo_info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cad_arquivo_info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cad-texto);
+}
+
+.cad_arquivo_info span {
+  font-size: 12px;
+  color: var(--cad-claro);
+}
+
+.cad_remover {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--cad-borda-forte);
+  border-radius: 7px;
+  font-family: var(--fontDM);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cad-suave);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cad_remover:hover,
+.cad_remover:focus-visible {
+  outline: none;
+  border-color: var(--cad-erro);
+  color: var(--cad-erro);
+}
+
+/* ---------- Botão ---------- */
+
+.cad_botao {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  background-color: var(--cad-marrom);
+  color: var(--cad-fundo);
+  border: 1px solid var(--cad-marrom);
   border-radius: 7px;
   font-family: var(--fontDM);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.7s ease-out;
+  transition: 0.5s ease-out;
 }
 
-.botao_enviar:hover {
+.cad_botao:hover:not(:disabled),
+.cad_botao:focus-visible {
+  outline: none;
   background-color: transparent;
-  color: var(--marromEscuro);
-  transform: scale(1.03);
+  color: var(--cad-marrom);
 }
 
-/* ---------- Coluna do painel ---------- */
-
-aside{
-  max-height: 700px;
+.cad_botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
+/* ---------- Painel lateral ---------- */
 
-.box_painel {
+.cad_painel {
+  position: sticky;
+  top: 24px;
   padding: 36px 38px 40px;
-  background-color: var(--marromMedio);
+  background-color: var(--cad-fundo-medio);
   border-radius: 20px;
 }
 
-.box_painel h2 {
+.cad_painel h2 {
   margin: 20px 0;
   font-family: var(--fontLora);
   font-weight: 400;
-  font-size: 36px;
+  font-size: 34px;
   line-height: 1.2;
-  color: var(--textoEscuro);
+  color: var(--cad-texto);
 }
 
-.box_painel .texto_apoio {
+.cad_painel .cad_apoio {
   max-width: 400px;
 }
 
-.box_circulo {
+.cad_circulo {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 278px;
   height: 278px;
   margin: 30px auto 0;
-  background-color: var(--marromCirculo);
+  background-color: var(--cad-circulo);
   border-radius: 50%;
 }
 
-.box_circulo img {
-  width: 185px;
+.cad_circulo img {
+  width: 150px;
+  max-height: 220px;
+  object-fit: cover;
   border-radius: 3px;
   transform: rotate(-7deg);
-  box-shadow: 10px 16px 26px rgba(50, 30, 20, 0.35);
+  box-shadow: 0 0 19px 3px rgba(0, 0, 0, 0.4);
 }
 
-.painel_rodape {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.cad_painel_rodape {
   margin-top: 22px;
   padding-top: 16px;
-  border-top: var(--linhaPainel) solid 1px;
+  border-top: var(--cad-linha) solid 1px;
 }
 
-.painel_frase {
+.cad_painel_frase {
   font-family: var(--fontLora);
   font-size: 17px;
-  color: var(--textoEscuro);
+  color: var(--cad-texto);
 }
 
-.painel_detalhe {
+.cad_painel_detalhe {
   margin-top: 2px;
   font-size: 12px;
-  color: var(--textoSuave);
+  color: var(--cad-suave);
 }
 
-.painel_rodape svg {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  color: var(--marromEscuro);
-}
+/* ---------- Responsivo ---------- */
+
 @media (max-width: 1000px) {
-  .container_main {
+  .pagina_cadastro {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 48px;
+    padding: 40px 0 56px;
   }
+
+  .cad_painel {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .cad_formulario h1 {
+    font-size: 28px;
+  }
+
+  .cad_linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cad_arquivo_escolhido {
+    flex-wrap: wrap;
+  }
+
+  .cad_painel {
+    padding: 28px 22px 32px;
+  }
+
+  .cad_painel h2 {
+    font-size: 28px;
+  }
+
+  .cad_circulo {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+.cad_mensagem_pagina {
+  display: block;
+}
+
+.cad_mensagem_pagina .cad_apoio a {
+  color: var(--cad-marrom);
+  font-weight: 600;
 }

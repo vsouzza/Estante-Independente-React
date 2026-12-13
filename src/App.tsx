@@ -1,5 +1,7 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import RolagemSuave from "./components/rolagemSuave/RolagemSuave";
+import RotaPerfil from "./components/rotaPerfil/RotaPerfil";
+import MolaScroll from "./components/molaScroll/MolaScroll";
 import Footer from "./components/footer/Footer";
 import Header from "./components/header/Header";
 import Home from "./pages/home/Home";
@@ -10,6 +12,8 @@ import Formulario from "./pages/formulario/Formulario";
 import Ajuda from "./pages/ajuda/Ajuda";
 import TermosDeUso from "./pages/termosDeUso/TermosDeUso";
 import Privacidade from "./pages/privacidade/Privacidade";
+import Biblioteca from "./pages/biblioteca/Biblioteca";
+import SobreNos from "./pages/sobreNos/SobreNos";
 import { AnimatePresence, motion } from "framer-motion";
 
 export default function App() {
@@ -17,6 +21,7 @@ export default function App() {
   return (
     <>
       <RolagemSuave />
+      <MolaScroll>
       <Header />
 
       <AnimatePresence mode="wait">
@@ -33,7 +38,31 @@ export default function App() {
             <Route path="/Catalogo" element={<Catalogo />} />
             <Route path="/DetProdutos/:id" element={<DetProdutos />} />
             <Route path="/Login" element={<Login />} />
-            <Route path="/formulario" element={<Formulario />} />
+            <Route
+              path="/formulario"
+              element={
+                <RotaPerfil perfil="autor">
+                  <Formulario />
+                </RotaPerfil>
+              }
+            />
+            <Route
+              path="/formulario/:id"
+              element={
+                <RotaPerfil perfil="autor">
+                  <Formulario />
+                </RotaPerfil>
+              }
+            />
+            <Route
+              path="/biblioteca"
+              element={
+                <RotaPerfil perfil="leitor">
+                  <Biblioteca />
+                </RotaPerfil>
+              }
+            />
+            <Route path="/sobre-nos" element={<SobreNos />} />
             <Route path="/ajuda" element={<Ajuda />} />
             <Route path="/termos-de-uso" element={<TermosDeUso />} />
             <Route path="/privacidade" element={<Privacidade />} />
@@ -41,6 +70,7 @@ export default function App() {
         </motion.div>
       </AnimatePresence>
       <Footer />
+      </MolaScroll>
     </>
   );
 }

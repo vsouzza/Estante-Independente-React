@@ -112,6 +112,27 @@ body {
   border-color: var(--marromEscuro);
 }
 
+.erro_login {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  background-color: #fbeae6;
+  border: 1px solid #e8b9ae;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a33a28;
+}
+
+.campo_form input[aria-invalid="true"] {
+  border-color: #d9877a;
+}
+
+.botao_enviar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
 .campo_form textarea {
   height: 110px;
   padding: 14px 16px;
@@ -124,7 +145,8 @@ body {
   position: relative;
 }
 
-.box_email input {
+.box_email input,
+.box_senha input {
   padding-right: 46px;
 }
 
@@ -138,6 +160,37 @@ body {
   height: 16px;
   color: var(--textoSuave);
   cursor: pointer;
+}
+
+.box_senha .botao_olho {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--textoSuave);
+  cursor: pointer;
+}
+
+.box_senha .botao_olho:hover,
+.box_senha .botao_olho:focus-visible {
+  color: var(--textoEscuro);
+}
+
+.box_senha .botao_olho svg {
+  position: static;
+  transform: none;
+  right: auto;
+  top: auto;
+  pointer-events: none;
 }
 
 .campo_arquivo {
@@ -253,4 +306,4 @@ body {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 48px;
   }
-}
+}

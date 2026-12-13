@@ -228,10 +228,6 @@ main {
 /* ---------- MEDIA --------- */
 
 @media screen and (max-width: 1060px) {
-  .nav_header {
-    display: none;
-  }
-
   .box_busca input {
     font-size: 8px;
   }

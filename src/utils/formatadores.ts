@@ -8,3 +8,12 @@ export function formatarNota(valor: number) {
         maximumFractionDigits: 1,
     });
 }
+
+// Minúsculas e sem acentos, para comparar textos em buscas ("Ficção" casa com "ficcao").
+export function normalizarTexto(texto: string) {
+    return texto
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+}

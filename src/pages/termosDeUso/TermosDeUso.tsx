@@ -20,11 +20,7 @@ const secoes: Secao[] = [
     id: "servico",
     titulo: "2. O que oferecemos",
     paragrafos: [
-      "A Estante Independente é uma plataforma de e-books com curadoria, voltada a autores e autoras independentes. Os livros podem estar disponíveis de duas formas:",
-    ],
-    itens: [
-      "Incluídos na assinatura: podem ser lidos enquanto você tiver uma assinatura mensal ativa.",
-      "Compra avulsa: comprados individualmente, sem relação com a assinatura.",
+      "A Estante Independente é uma plataforma de e-books com curadoria, voltada a autores e autoras independentes. Os livros são vendidos individualmente (compra avulsa), e cada leitor pode favoritar os títulos de que gostou para guardá-los em sua Biblioteca.",
     ],
   },
   {
@@ -37,9 +33,9 @@ const secoes: Secao[] = [
   },
   {
     id: "compras",
-    titulo: "4. Compras e assinatura",
+    titulo: "4. Compras",
     paragrafos: [
-      "Os valores são exibidos em reais (R$) na página de cada livro. As compras avulsas são concluídas com o nosso atendimento, pelo WhatsApp, e a assinatura segue as condições informadas no momento da contratação.",
+      "Os valores são exibidos em reais (R$) na página de cada livro. As compras são concluídas com o nosso atendimento, pelo WhatsApp.",
       "Por se tratarem de produtos digitais, as regras de cancelamento e reembolso observam o Código de Defesa do Consumidor.",
     ],
   },

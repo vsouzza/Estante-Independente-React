@@ -232,6 +232,23 @@ main {
   white-space: nowrap;
 }
 
+.resumo_busca {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--textoSuave);
+}
+
+.resumo_busca a {
+  color: var(--marromEscuro);
+  font-weight: 600;
+}
+
+.aviso_catalogo {
+  padding: 24px 0;
+  font-size: 14px;
+  color: var(--textoSuave);
+}
+
 /* ---------- LIVROS ---------- */
 
 .grade_livros {
@@ -363,10 +380,6 @@ main {
   header {
     height: auto;
     padding: 16px 0;
-  }
-
-  .nav_header {
-    display: none;
   }
 
   .box_busca {
